@@ -9,7 +9,7 @@ adduser admin
 
 
 ```bash
-# cat /etc/passwd | grep admin
+cat /etc/passwd | grep admin
 ```
 
 
