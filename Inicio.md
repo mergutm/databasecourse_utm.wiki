@@ -1,4 +1,4 @@
-# Database course 
+# Curso de Bases de datos
 
 Bienvenido a las notas del curso de BD@UTM.
 
