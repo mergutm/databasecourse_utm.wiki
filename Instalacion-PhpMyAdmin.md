@@ -161,6 +161,8 @@ show schemas
 
 ### Create a user with privileges
 
+if first sentence generates an error, execute the same with a stronger password, like the second one
+
 ```sql
 create user 'admin' @'localhost' identified with mysql_native_password by 'utm2023'; 
 create user 'admin' @'localhost' identified with mysql_native_password by 'UTM$compu@2023';	
@@ -245,3 +247,6 @@ aptitude install phpmyadmin
 
 
 
+## open in a browser
+* To review that Apache is working: http://localhost  
+* To review that PhpMyAdmin is working: http://localhost/phpmyadmin  
