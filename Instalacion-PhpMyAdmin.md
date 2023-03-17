@@ -220,7 +220,9 @@ GRANT ALL ON examenes.*  to 'admin'@'localhost' ;
 
 
 
-# Install PHP
+# Install PHP and PhpMyAdmin
+
+## Install PHP
 
 ```bash
 aptitude install php
@@ -233,13 +235,12 @@ Do you want to continue? [Y/n/?] y
 Get: 1 http://mx.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libapr1 amd64 1.7.0-8ubuntu0.22.04.1 [108 kB]
 Get: 2 http://mx.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libaprutil1 amd64 1.6.1-5ubuntu4.22.04.1 [92.6 kB]
 Get: 3 http://mx.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libaprutil1-dbd-sqlite3 amd64 1.6.1-5ubuntu4.22.04.1 [11.3 kB]
-
-
+...
 ```
 
 
 
-
+## Install phpmyadmin
 
 ```bash
 aptitude install phpmyadmin
@@ -247,6 +248,6 @@ aptitude install phpmyadmin
 
 
 
-## open in a browser
+# Review the access, open in a browser
 * To review that Apache is working: http://localhost  
 * To review that PhpMyAdmin is working: http://localhost/phpmyadmin  
