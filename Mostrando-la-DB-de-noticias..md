@@ -184,10 +184,26 @@ El siguiente código generaría enlaces para cada categoría:
 ```
 
 Deberá obtener algo como esto:
-![conex ok](https://raw.githubusercontent.com/mergutm/databasecourse_utm/main/images/tabla1.png)
+
+![conex ok](https://raw.githubusercontent.com/mergutm/databasecourse_utm/main/images/tabla3.png)
 
 
 
+```php
+if (isset($_GET['id'])){
+			
+		$sql = "SELECT noticia_id, encabezado, url FROM Noticias where categoria_id = " . $_GET['id'];				
+		$result1 = mysqli_query($conexion,$sql) or die('Consulta fallida proyectos: ' . mysqli_error($con));
+
+		echo "<table class='table table-hover'>\n";	
+		while ($row = mysqli_fetch_array($result1,MYSQLI_ASSOC))   
+		{
+			echo "   <tr><td> <a href='".$row['url']."'>".$row['url']."</td><td> ".$row['encabezado']."</td> </tr>\n";
+		}
+		echo "</table>\n";
 
 
+	}
+
+```
 
