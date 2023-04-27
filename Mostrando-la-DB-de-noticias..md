@@ -82,3 +82,85 @@ function abrir_conex()
 </html>
 
 ```
+
+## Deberá ver 
+
+![conex ok](https://raw.githubusercontent.com/mergutm/databasecourse_utm/main/images/conxOK.png)
+
+# Listado de categorias
+
+Puede usar la siguiente consulta:
+
+![conex ok](https://raw.githubusercontent.com/mergutm/databasecourse_utm/main/images/categorias.png)
+
+
+
+## Hacer la consulta en PHP
+
+```php
+	$conexion = abrir_conex();
+
+	$sql = "SELECT id, nombre from Categorias";				
+	echo "$sql<br>";
+	$result1 = mysqli_query($conexion,$sql) or die('Consulta fallida proyectos: ' . mysqli_error($con));
+	echo "Consulta exitosa <br>";
+```
+
+
+<b>Deberán aparecer los mensajes</b>:
+
+```
+success
+SELECT id, nombre from Categorias
+Consulta exitosa
+```
+
+Estos mensajes indican que los pasos anteriores son correctos. Puede quitar los mensajes al confirmar la conexión.
+
+## Iterar sobre los resultados.
+
+
+```php
+
+        echo "<table border=1>\n";	
+	while ($row = mysqli_fetch_array($result1,MYSQLI_ASSOC))   
+	{
+		echo "<tr><td> ".$row['id']."</td><td> ".$row['nombre']."</td> </tr>\n";
+	}
+	echo "</table>\n"
+
+```
+
+* `<table>`: permite generar una tabla en html.
+* `<tr>`:  genera o crea un renglón.
+* `<td>`: genera una celda de datos.
+* `<th>`: genera una celda de datos de tipo encabezado.
+
+
+
+```php
+
+
+```
+
+
+
+
+
+```php
+
+
+```
+
+
+
+
+
+```php
+
+
+```
+
+
+
+
