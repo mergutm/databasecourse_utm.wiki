@@ -207,3 +207,4 @@ if (isset($_GET['id'])){
 
 ```
 
+![conex ok](https://raw.githubusercontent.com/mergutm/databasecourse_utm/main/images/tabla4.png)
