@@ -1,3 +1,5 @@
+# Conexión a una BD en PHP
+
 Para conectarse a una base de datos, puede ocupar la función mysql_
 
 ```php
@@ -54,12 +56,11 @@ Con el siguiente código se leen todas las filas obtenidas de la consulta.
 ```
 
 
-Un ejemplo completo sería el siguiente:
+## Un ejemplo completo sería el siguiente:
 
 
 
 ```php
-
 <html>
 
  <head>
@@ -79,42 +80,30 @@ Un ejemplo completo sería el siguiente:
  <table class="table table-hover">
 <?php
 
-  function abrir_conex()
-  {
+function abrir_conex()
+{
+        //$con = mysqli_connect("localhost","root","tut$2022@UTM","tutorias") or die("Some error occurred during connection " . mysqli_error($con));
         define("DB_HOST", "localhost");
-        define("DB_USER", "admin");
-        define("DB_PASSWORD", "password");
-        define("DB_DATABASE", "escuela");
+        define("DB_USER", "root");
+        define("DB_PASSWORD", "tut\$2022@UTM");
+        define("DB_DATABASE", "tutorias");
 
         $con = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_DATABASE) or die("Some error occurred during connection " . mysqli_error($con));
         //echo "success";
         return $con;
-  }
+}
 
-  $con = abrir_conex();
+$con = abrir_conex();
 
+$sql = "select * from carreras";
+echo "$sql<br>";
+$result1 = mysqli_query($con,$sql) or die('Consulta fallida proyectos: ' . mysqli_error($con));
 
-   $sql = "select * from carreras";
-   echo "$sql<br>";
-   $result1 = mysqli_query($con,$sql) or die('Consulta fallida proyectos: ' . mysqli_error($con));
-
-
-
-   while ($row = mysqli_fetch_array($result1,MYSQLI_ASSOC))
-   {
+while ($row = mysqli_fetch_array($result1,MYSQLI_ASSOC)){
         echo "<tr><td> ".$row['nombre']."</td> </tr>";
-
-   }
-
-
-
+}
 ?>
-
 </table>
-
 </body>
-
 </html>
-
-
 ```
