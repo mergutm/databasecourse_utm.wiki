@@ -27,3 +27,16 @@ Una forma más práctica es crear una función que regrese una variable para con
 ?>
 
 ```
+
+
+* Se crea una conexión (llamando a la función).
+* se hace una consulta
+* y se piden los datos
+
+```php
+   $con = abrir_conex();
+   $sql = "select * from carreras";
+   //habilitar el código para ver la consulta
+   // echo "$sql<br>";
+   $result1 = mysqli_query($con,$sql) or die('Consulta fallida proyectos: ' . mysqli_error($con));
+```
