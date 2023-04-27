@@ -40,3 +40,81 @@ Una forma más práctica es crear una función que regrese una variable para con
    // echo "$sql<br>";
    $result1 = mysqli_query($con,$sql) or die('Consulta fallida proyectos: ' . mysqli_error($con));
 ```
+
+
+
+Con el siguiente código se leen todas las filas obtenidas de la consulta.
+
+```php
+   while ($row = mysqli_fetch_array($result1,MYSQLI_ASSOC))
+   {
+        echo "<tr><td> ".$row['nombre']."</td> </tr>";
+
+   }
+```
+
+
+Un ejemplo completo sería el siguiente:
+
+
+
+```php
+
+<html>
+
+ <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+
+    <title>Hello, world!</title>
+  </head>
+
+
+<body>
+
+ <table class="table table-hover">
+<?php
+
+  function abrir_conex()
+  {
+        define("DB_HOST", "localhost");
+        define("DB_USER", "admin");
+        define("DB_PASSWORD", "password");
+        define("DB_DATABASE", "escuela");
+
+        $con = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_DATABASE) or die("Some error occurred during connection " . mysqli_error($con));
+        //echo "success";
+        return $con;
+  }
+
+  $con = abrir_conex();
+
+
+   $sql = "select * from carreras";
+   echo "$sql<br>";
+   $result1 = mysqli_query($con,$sql) or die('Consulta fallida proyectos: ' . mysqli_error($con));
+
+
+
+   while ($row = mysqli_fetch_array($result1,MYSQLI_ASSOC))
+   {
+        echo "<tr><td> ".$row['nombre']."</td> </tr>";
+
+   }
+
+
+
+?>
+
+</table>
+
+</body>
+
+</html>
+
+
+```
