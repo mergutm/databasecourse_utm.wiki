@@ -136,30 +136,57 @@ Estos mensajes indican que los pasos anteriores son correctos. Puede quitar los 
 * `<td>`: genera una celda de datos.
 * `<th>`: genera una celda de datos de tipo encabezado.
 
+# Mejorando la visualización usando bootstrap
 
+Ir al siguiente link:
 
-```php
+[Bootstrap](https://getbootstrap.com/docs/5.0/getting-started/introduction/#starter-template)
 
+Para obtener el siguiente código, que deberá agregarse en el encabezado `<head>`:
 
+```html
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
 ```
 
+Sin bootstrap la tabla se vería así:
 
+![conex ok](https://raw.githubusercontent.com/mergutm/databasecourse_utm/main/images/tabla1.png)
 
+Con bootstrap la tabla se vería así:
 
+![conex ok](https://raw.githubusercontent.com/mergutm/databasecourse_utm/main/images/tabla2.png)
 
+Pruebe cambiando la definición de la tabla haciendo el siguiente cambio:
+`echo "<table class='table table-hover'>\n";`
+
+# Agregando enlaces
+
+La orden `<a href='link'>`  permite enlazar una página con otra, por ejemplo el siguiente código
 ```php
 
+<a href="https://www.w3schools.com">Visit W3Schools</a>
 
 ```
+Crearía un enlace como el siguiente:  <a href="https://www.w3schools.com">Visit W3Schools</a>
 
 
-
-
+El siguiente código generaría enlaces para cada categoría:
 
 ```php
-
-
+	echo "<table class='table table-hover'>\n";	
+	while ($row = mysqli_fetch_array($result1,MYSQLI_ASSOC))   
+	{
+		echo "   <tr><td> <a href='noticias.php?id=".$row['id']."'>".$row['id']."</td><td> ".$row['nombre']."</td> </tr>\n";
+	}
+	echo "</table>\n";
 ```
+
+Deberá obtener algo como esto:
+![conex ok](https://raw.githubusercontent.com/mergutm/databasecourse_utm/main/images/tabla1.png)
+
+
 
 
 
