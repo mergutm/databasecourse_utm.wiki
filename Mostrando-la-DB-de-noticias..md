@@ -61,11 +61,10 @@ function abrir_conex()
 	
 		function abrir_conex() 
 		{
-			//$con = mysqli_connect("localhost","root","tut$2022@UTM","tutorias") or die("Some error occurred during connection " . mysqli_error($con));
 			define("DB_HOST", "localhost");
 			define("DB_USER", "root");
-			define("DB_PASSWORD", "tut\$2022@UTM");
-			define("DB_DATABASE", "tutorias");
+			define("DB_PASSWORD", "ASDFASD@UTM");
+			define("DB_DATABASE", "noticias");
 
 			$con = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_DATABASE) or die("Some error occurred during connection " . mysqli_error($con));
 			//deshabilitar una vez probada la conexion
