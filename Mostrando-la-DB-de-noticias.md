@@ -211,9 +211,37 @@ if (isset($_GET['id'])){
 
 
 # Dropdown
+Para generar una lista desplegable como la siguiente:
 
-![conex ok](https://raw.githubusercontent.com/mergutm/databasecourse_utm/main/images/dropdown.png)
 ![conex ok](https://raw.githubusercontent.com/mergutm/databasecourse_utm/main/images/dropdown2.png)
+
+## Revisar la siguiente página para el componente dropdown
+[dropdown](https://getbootstrap.com/docs/5.3/components/dropdowns/#dropdown-options)
+
+
+## Antes de terminar el `<body>` 
+agregar el siguiente fragmento:
+
+```html
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe" crossorigin="anonymous"></script>
+
+```
+
+El código que aparece comentado es el que se ocupaba anteriormente para la tabla, ahora se generará el código de `<li>` (list item) para cada elemento del menú desplegable:
+
+```php
+//echo "<table class='table table-hover'>\n";	
+while ($row = mysqli_fetch_array($result1,MYSQLI_ASSOC))   
+{
+	//<li><a class="dropdown-item" href="#">Something else here</a></li>
+
+	echo "  <li><a  class='dropdown-item' href='noticias2.php?id=".$row['id']."'>".$row['nombre']."</a></li>\n";
+}
+//echo "</table>\n";
+```
+
+El código completo se aprecia enseguida:
 
 
 ```php 
