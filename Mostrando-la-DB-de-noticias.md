@@ -244,10 +244,9 @@ if (isset($_GET['id'])){
 
 				function abrir_conex() 
 				{
-					//$con = mysqli_connect("localhost","root","tut$2022@UTM","tutorias") or die("Some error occurred during connection " . mysqli_error($con));
 					define("DB_HOST", "localhost");
-					define("DB_USER", "root");
-					define("DB_PASSWORD", "tut\$2022@UTM");
+					define("DB_USER", "usuario");
+					define("DB_PASSWORD", "passw");
 					define("DB_DATABASE", "noticias");
 
 					$con = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_DATABASE) or die("Some error occurred during connection " . mysqli_error($con));
@@ -268,7 +267,7 @@ if (isset($_GET['id'])){
 				{
 					//<li><a class="dropdown-item" href="#">Something else here</a></li>
 
-					echo "  <li><a  class='dropdown-item' href='noticias2.php?id=".$row['id']."'>".$row['id']."</a></li>\n";
+					echo "  <li><a  class='dropdown-item' href='noticias2.php?id=".$row['id']."'>".$row['nombre']."</a></li>\n";
 				}
 				//echo "</table>\n";
 			?> 
