@@ -217,7 +217,6 @@ if (isset($_GET['id'])){
 
 
 ```php 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -244,9 +243,10 @@ if (isset($_GET['id'])){
 
 				function abrir_conex() 
 				{
+					 
 					define("DB_HOST", "localhost");
 					define("DB_USER", "usuario");
-					define("DB_PASSWORD", "passw");
+					define("DB_PASSWORD", "pass");
 					define("DB_DATABASE", "noticias");
 
 					$con = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_DATABASE) or die("Some error occurred during connection " . mysqli_error($con));
@@ -305,5 +305,4 @@ if (isset($_GET['id'])){
 
 </body>
 </html>
- 
 ```
