@@ -126,6 +126,27 @@ http://192.100.170.152/prueba2/checklogin.php?correo=correo%40prueba.com&passwor
 
 ## Crear el archivo `util.php` con el código de la función para conectarse a la BD.
 
+
+```php
+<?php 
+
+function abrir_conex() 
+{ 
+    define("DB_HOST", "localhost");
+    define("DB_USER", "admin");
+    define("DB_PASSWORD", "password");
+    define("DB_DATABASE", "peliculas");
+    $con = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_DATABASE) or die("Some error occurred during connection " . mysqli_error($con));
+    return $con;
+}
+?>
+```
+
+
+
+## Contenido inicial de checklogin.php
+
+
 ```php
 <?php
 include("util.php");
@@ -144,24 +165,16 @@ if(isset($_GET['correo']) && isset($_GET['password']))
 ?>
 ```
 
-## Contenido inicial de checklogin.php
+### Probando el envio de los datos.
 
-
-```php
-<?php 
-
-function abrir_conex() 
-{ 
-    define("DB_HOST", "localhost");
-    define("DB_USER", "admin");
-    define("DB_PASSWORD", "password");
-    define("DB_DATABASE", "peliculas");
-    $con = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_DATABASE) or die("Some error occurred during connection " . mysqli_error($con));
-    return $con;
-}
-?>
+Al enviar datos para autentificarse, se deben mostrar los valores introducidos.
+```
+success  
+Array ( [correo] => correo@prueba.com [password] => contrasena ) correo@prueba.com contrasena
 ```
 
+* success  si se tiene habilitado el mensaje de éxito al conectarse a la BD.
+* `Array ( [correo] => correo@prueba.com [password] => contrasena )` es el valor generado por `print_r`.
 
 Considerando los datos enviados a la página `checklogin.php`:
 
