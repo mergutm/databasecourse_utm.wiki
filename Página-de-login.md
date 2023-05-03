@@ -183,3 +183,90 @@ http://192.100.170.152/prueba2/checklogin.php?correo=correo%40prueba.com&passwor
 ```
 
 
+# Validación de identidad
+
+El siguiente código permite leer de la BD el correo y password recibidos, si concuerdan con los datos almacenados en la BD, se procede al ingreso a la página `principal.php`
+
+
+```php
+<?php
+include("util.php");
+
+$con = abrir_conex() ;
+//$debug = FALSE;
+$debug = TRUE;
+
+if($debug){
+    print_r($_GET);
+}
+
+if(isset($_GET['correo']) && isset($_GET['password'])) 
+{	
+    $correo=$_GET["correo"];
+    $password=$_GET["password"];
+    
+    if($debug){
+        echo $correo. " ". $password;
+    }
+
+
+    $sql = "SELECT correo, nombre, password FROM Usuarios WHERE correo = '$correo' AND password = '$password'";
+
+    $query = mysqli_query($con,$sql) or die('Consulta fallida 2: ' . mysqli_error($sql));
+    
+                
+    if($row= mysqli_fetch_array($query))
+    {
+    
+        print_r($row);
+        if ($debug) 
+        {
+            echo "Creating session <br>";
+        }
+
+        //if($row['correo'] == $correo && $row['password'] == $password)
+        {
+            
+            ini_set('session.gc_maxlifetime', 6*3600);
+            session_set_cookie_params(6*3600); 
+            session_start();
+            session_name($row['nombre']."login");
+        
+            $_SESSION["UAccess"]= date("Y-n-j H:i:s");
+            $_SESSION['autentica']="TRUE";
+            $_SESSION['correo']="$correo";        
+            //$_SESSION['password']="$password";
+            $_SESSION['nombre']=$row['nombre'];
+        
+            if ($debug){
+                echo "Conecting using db data<br>";       
+                echo $_SESSION['nombre'] . "<br>" ;       
+                //print_r($row);
+            }  
+            header("Location: principal.php");      
+        }
+        else
+        {                
+            header("Location: index.php?error=1"); 
+            if ($debug){
+                echo "Tu usuario o contrase&ntilde;a es inv&aacute;lido";
+            }
+        }
+    
+    }else{                
+        header("Location: index.php?error=1"); 
+        if ($debug){
+            echo "Tu usuario o contrase&ntilde;a es inv&aacute;lido";
+        }
+    }    
+
+}
+else
+{
+    header("Location: index.php?error=1"); 
+}
+
+
+?>
+```
+
