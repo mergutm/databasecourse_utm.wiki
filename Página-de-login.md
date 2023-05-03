@@ -193,8 +193,8 @@ El siguiente código permite leer de la BD el correo y password recibidos, si co
 include("util.php");
 
 $con = abrir_conex() ;
-//$debug = FALSE;
-$debug = TRUE;
+$debug = FALSE;
+//$debug = TRUE;
 
 if($debug){
     print_r($_GET);
@@ -209,7 +209,7 @@ if(isset($_GET['correo']) && isset($_GET['password']))
         echo $correo. " ". $password;
     }
 
-
+    //consulta para validar los datos del usuario
     $sql = "SELECT correo, nombre, password FROM Usuarios WHERE correo = '$correo' AND password = '$password'";
 
     $query = mysqli_query($con,$sql) or die('Consulta fallida 2: ' . mysqli_error($sql));
@@ -224,9 +224,7 @@ if(isset($_GET['correo']) && isset($_GET['password']))
             echo "Creating session <br>";
         }
 
-        //if($row['correo'] == $correo && $row['password'] == $password)
-        {
-            
+            //crear una sesión
             ini_set('session.gc_maxlifetime', 6*3600);
             session_set_cookie_params(6*3600); 
             session_start();
@@ -235,7 +233,6 @@ if(isset($_GET['correo']) && isset($_GET['password']))
             $_SESSION["UAccess"]= date("Y-n-j H:i:s");
             $_SESSION['autentica']="TRUE";
             $_SESSION['correo']="$correo";        
-            //$_SESSION['password']="$password";
             $_SESSION['nombre']=$row['nombre'];
         
             if ($debug){
@@ -243,17 +240,13 @@ if(isset($_GET['correo']) && isset($_GET['password']))
                 echo $_SESSION['nombre'] . "<br>" ;       
                 //print_r($row);
             }  
-            header("Location: principal.php");      
-        }
-        else
-        {                
-            header("Location: index.php?error=1"); 
-            if ($debug){
-                echo "Tu usuario o contrase&ntilde;a es inv&aacute;lido";
+            // ir a página de inicio
+            if (! $debug){
+                header("Location: principal.php");      
             }
-        }
     
     }else{                
+        //enviar error a la página de login 
         header("Location: index.php?error=1"); 
         if ($debug){
             echo "Tu usuario o contrase&ntilde;a es inv&aacute;lido";
@@ -269,4 +262,74 @@ else
 
 ?>
 ```
+
+
+## Página principal
+
+La página `principal.php` puede tener el siguiente contenido:
+
+```php
+<?php
+    include("util.php");
+    // si hay datos en la sesión, continua y genera el contenido
+    if (isset($_SESSION['autentica'])  && isset($_SESSION['correo'])){
+        //    Usuario actual
+        $correo = $_SESSION['correo'];
+        $nombre = $_SESSION['nombre'];
+                
+        page_header();
+        navbar($nombre);        
+    }
+    else{
+        // no hay datos de sesión, debe irse a la página de autentificación.
+        header("Location: index.php?error=1"); 
+    }
+?>
+
+```
+
+### Funciones auxiliares
+`util.php` puede ser utilizado como un repositorio de funciones para uso general.
+
+Agregar el siguiente código a `util.php`
+
+```php
+
+function page_header(){
+    echo "<!DOCTYPE html>
+    <html lang='es'>
+    <head>
+        <meta charset='UTF-8'>
+        <meta http-equiv='X-UA-Compatible' content='IE=edge'>
+        <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+        <title>Peliculas</title>
+    
+        <link href='https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css' rel='stylesheet' integrity='sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC' crossorigin='anonymous'>
+        <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css'>
+    
+    </head>
+    <body style='background-color: #eee'>
+    ";
+
+}
+
+function navbar($usuario){
+
+    echo "<nav class='navbar navbar-dark bg-dark'>
+    <div class='container-fluid'>
+      <span class='navbar-brand mb-0 h1'>Usuario: $usuario</span>
+    </div>
+    </nav>";
+}
+```
+
+
+
+
+## Probando la autentificación 
+
+En caso de éxito al autentificarse, deberá aparecer en la página de principal.php contenido como el siguiente:
+
+
+![login01](https://raw.githubusercontent.com/mergutm/databasecourse_utm/main/images/autentificado.png)
 
