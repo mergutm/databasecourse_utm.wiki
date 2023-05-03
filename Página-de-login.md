@@ -119,3 +119,54 @@ http://192.100.170.152/prueba2/checklogin.php?correo=correo%40prueba.com&passwor
 
 
 ![login01](https://raw.githubusercontent.com/mergutm/databasecourse_utm/main/images/login01.png)
+
+
+
+# Check login
+
+## Crear el archivo `util.php` con el código de la función para conectarse a la BD.
+
+```php
+<?php
+include("util.php");
+$con = abrir_conex() ;
+
+// se muestra el contenido de la variable $_GET
+print_r($_GET);
+
+if(isset($_GET['correo']) && isset($_GET['password'])) 
+{	
+    $correo=$_GET["correo"];
+    $password=$_GET["password"];
+    echo $correo. " ". $password;
+}
+
+?>
+```
+
+## Contenido inicial de checklogin.php
+
+
+```php
+<?php 
+
+function abrir_conex() 
+{ 
+    define("DB_HOST", "localhost");
+    define("DB_USER", "admin");
+    define("DB_PASSWORD", "password");
+    define("DB_DATABASE", "peliculas");
+    $con = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_DATABASE) or die("Some error occurred during connection " . mysqli_error($con));
+    return $con;
+}
+?>
+```
+
+
+Considerando los datos enviados a la página `checklogin.php`:
+
+```js
+http://192.100.170.152/prueba2/checklogin.php?correo=correo%40prueba.com&password=contrasena
+```
+
+
