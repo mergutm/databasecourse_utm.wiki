@@ -89,10 +89,10 @@ http://192.100.170.152/prueba2/checklogin.php?correo=correo%40prueba.com&passwor
 </html>
 
 ```
-## Agregando título, ancho de la imagen de login y paddings
+## Agregando título, ancho de la imagen de login y margenes internos (padding).
 
 
-```hmtl
+```html
 
 	<div class="container" >
 		<div class="row bg-white">
