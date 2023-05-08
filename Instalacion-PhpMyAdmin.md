@@ -251,3 +251,20 @@ aptitude install phpmyadmin
 # Review the access, open in a browser
 * To review that Apache is working: http://localhost  
 * To review that PhpMyAdmin is working: http://localhost/phpmyadmin  
+
+
+
+He creado el siguiente usuario para pruebas en el servidor:
+
+revisar el siguiente link: [Creación de usuarios en MySQL](https://www.digitalocean.com/community/tutorials/how-to-create-a-new-user-and-grant-permissions-in-mysql)
+
+```SQL
+
+CREATE USER 'usuario'@'localhost' IDENTIFIED WITH mysql_native_password BY 'UTM=compu@2023';
+GRANT CREATE, ALTER, DROP, INSERT, UPDATE, DELETE, SELECT on 'pruebas'.* TO 'usuario'@'localhost' WITH GRANT OPTION;
+FLUSH PRIVILEGES;
+
+SHOW GRANTS FOR 'usuario'@'localhost'
+
+```  
+
