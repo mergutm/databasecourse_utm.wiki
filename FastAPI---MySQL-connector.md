@@ -38,5 +38,24 @@ async def root():
 
 ```
 
+## Agregando  lectura de la tabla categories
+
+```python
+@app.get("/categories/")
+async def get_categories():
+    print("categories searching all the table")
+    cursor = conn.cursor()
+    cursor.execute("SELECT category_id, name from category")
+    result = cursor.fetchall()
+
+    resp = []
+    for r in result:
+        resp.append({'category_id': r[0], 'name':r[1]})
+    
+    return resp 
+```
+
+
+
 
 
