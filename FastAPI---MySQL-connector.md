@@ -16,7 +16,7 @@ def start_conn():
         conn =  connect(
             host="localhost",
             user="usuario",
-            password='UTM=compu@2023',
+            password='123UTMpass',
             database='sakila',
             auth_plugin='mysql_native_password'
         ) 
