@@ -1,0 +1,42 @@
+# Conexión usando python mysql
+
+```python
+
+from fastapi import FastAPI
+from mysql.connector import connect, Error
+from pydantic import BaseModel
+
+# Declaración del modelo para category (sakila)
+class Category(BaseModel):
+    name: str = ""
+
+#conexion a la BD
+def start_conn():
+    try:
+        conn =  connect(
+            host="localhost",
+            user="usuario",
+            password='UTM=compu@2023',
+            database='sakila',
+            auth_plugin='mysql_native_password'
+        ) 
+        print("Succes in connection")
+        return conn
+    except Error as e:
+        print("Failure in connection to db server with usuario")
+        print(e)
+
+    return None
+
+# variables para controlar el API y la conexión a la BD
+app = FastAPI()
+conn = start_conn()
+
+@app.get("/")
+async def root():
+    return {"message": "Hello World"}
+
+```
+
+
+
